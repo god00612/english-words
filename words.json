@@ -1,0 +1,56 @@
+{
+  "title": "英文單字小考練習",
+  "default": "l1-b",
+  "sets": [
+    {
+      "id": "l1-b",
+      "label": "12/14 單字",
+      "sub": "Reach Higher 1A 第 1 課 · 12/14（週一）單字小考 No.18–26",
+      "bestKey": "rh1a-l1-18-26-best",
+      "note": "給家長：這一組是 12/14（週一）要考的第 1 課第 18–26 個單字（Reach Higher p.27–33）。child 和 children（複數）兩個都考，所以小考有 10 題；noun 名詞、plural 複數是文法用語，題目下方有一句中文說明。按 🔊 會念英文，點中文（旁邊有 🔈）會念中文，iPhone 請先關掉靜音鍵。",
+      "words": [
+        {"word": "photo",    "zh": "照片",   "emoji": "📷",     "blanks": "_ho_o"},
+        {"word": "mother",   "zh": "媽媽",   "emoji": "👩",     "blanks": "m_th_r"},
+        {"word": "father",   "zh": "爸爸",   "emoji": "👨",     "blanks": "f_th_r"},
+        {"word": "son",      "zh": "兒子",   "emoji": "👦",     "blanks": "s_n"},
+        {"word": "daughter", "zh": "女兒",   "emoji": "👧",     "blanks": "d_u_hter"},
+        {"word": "child",    "zh": "小孩",   "emoji": "🧒",     "blanks": "ch_ld", "tip": "一個小孩", "plural": "children"},
+        {"word": "children", "zh": "小孩們", "emoji": "🧒👧👦", "blanks": "ch_ldr_n", "tip": "很多個小孩（child 的複數）", "card": false},
+        {"word": "noun",     "zh": "名詞",   "emoji": "🏷️",     "blanks": "n_un", "tip": "人、東西、地方的名字"},
+        {"word": "parade",   "zh": "遊行",   "emoji": "🎺",     "blanks": "p_r_de"},
+        {"word": "plural",   "zh": "複數",   "emoji": "🍎🍎",   "blanks": "pl_r_l", "tip": "兩個以上，例如 children"}
+      ]
+    },
+    {
+      "id": "l1-a",
+      "label": "12/7 單字",
+      "sub": "Reach Higher 1A 第 1 課 · 12/7（週一）單字小考 · 複習",
+      "bestKey": "rh1a-best",
+      "note": "給家長：題目照 12/7 小考的 12 題（含 member 成員、meal 餐點）；老師公告的單字還有 routine、paddle 沒出現在考卷上，放在單字卡（虛線框）和拼字挑戰裡一起練。按 🔊 會念英文，點中文（旁邊有 🔈）會念中文，iPhone 請先關掉靜音鍵。",
+      "words": [
+        {"word": "family",    "zh": "家人",     "emoji": "👨‍👩‍👧", "blanks": "_a_i_y"},
+        {"word": "help",      "zh": "幫忙",     "emoji": "🤝", "blanks": "_e_p"},
+        {"word": "like",      "zh": "喜歡",     "emoji": "❤️", "blanks": "l_k_"},
+        {"word": "celebrate", "zh": "慶祝",     "emoji": "🎉", "blanks": "_el_b_a_e"},
+        {"word": "member",    "zh": "成員",     "emoji": "🙋", "blanks": "_e_b_r"},
+        {"word": "meal",      "zh": "餐點",     "emoji": "🍱", "blanks": "_ea_"},
+        {"word": "home",      "zh": "家",       "emoji": "🏠", "blanks": "h_m_"},
+        {"word": "idea",      "zh": "主意",     "emoji": "💡", "blanks": "_d__"},
+        {"word": "race",      "zh": "比賽",     "emoji": "🏃", "blanks": "r_c_"},
+        {"word": "flag",      "zh": "旗幟",     "emoji": "🚩", "blanks": "__a_"},
+        {"word": "photo",     "zh": "照片",     "emoji": "📷", "blanks": "ph_t_"},
+        {"word": "holiday",   "zh": "假日",     "emoji": "🏖️", "blanks": "holi___"},
+        {"word": "routine",   "zh": "日常作息", "emoji": "⏰"},
+        {"word": "paddle",    "zh": "划槳",     "emoji": "🛶"}
+      ]
+    },
+    {
+      "id": "l1-all",
+      "label": "兩批一起複習",
+      "sub": "Reach Higher 1A 第 1 課 · 兩次小考的單字一起複習",
+      "bestKey": "rh1a-l1-all-best",
+      "note": "給家長：12/14 單字和 12/7 單字放在一起練；photo 兩次都有，只出現一次。單字卡上虛線框的 routine、paddle 是老師公告但考卷沒考的字。按 🔊 會念英文，點中文（旁邊有 🔈）會念中文，iPhone 請先關掉靜音鍵。",
+      "combine": ["l1-b", "l1-a"]
+    }
+  ]
+}

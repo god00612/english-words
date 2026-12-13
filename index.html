@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文單字小考練習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#2a2410);--card:light-dark(#fffdf6,#1d1a12);--ink:light-dark(#2b2418,#fbf3dc);--soft:light-dark(#6b5d3f,#cbbf9d);--sky:light-dark(#2f7fd8,#6fb1ff);--coral:light-dark(#ef5a3c,#ff8a6e);--ok:light-dark(#2e9e5b,#5fd393);--line:light-dark(#eadfbf,#3a3422)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Andika","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(4vw,14px) 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:6px 0 4px;text-wrap:balance}
+header p{margin:0;color:var(--soft);font-size:15px}
+.range{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;padding:10px 12px;border-radius:18px;background:light-dark(#fff3c2,#3a3218)}
+.range b{font-size:15px;color:var(--soft);margin-right:2px}
+.range button{border:2px solid transparent;border-radius:999px;padding:6px 14px;min-height:44px;background:var(--card);font-weight:700;font-size:15px}
+.range button[aria-checked=true]{border-color:var(--coral);background:var(--coral);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.tabs button{border:0;border-radius:999px;padding:10px 18px;min-height:46px;background:light-dark(#fff3c2,#3a3218);font-weight:700}
+.tabs button[aria-selected=true]{background:var(--sky);color:#fff}
+.card{background:var(--card);border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 6px 0 light-dark(#e0b72a,#120f07)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:15px}
+.bar{height:10px;border-radius:9px;background:var(--line);margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--coral);transition:width .3s}
+.pic{font-size:clamp(64px,16vw,96px);text-align:center;line-height:1.1}
+.zh{text-align:center;font-size:clamp(28px,7vw,38px);font-weight:700;margin:4px 0 2px}
+.tip{text-align:center;color:var(--soft);font-size:16px;margin:0 0 6px}
+.zhb{display:block;margin-inline:auto;border:0;background:transparent;border-radius:14px;padding:2px 12px;min-height:44px}
+.zhb:active{background:var(--line)}
+.ico{font-size:.6em;vertical-align:middle;opacity:.75}
+.wc [data-zh]{border-radius:10px}
+.wc [data-zh]:active{background:var(--line)}
+.say{display:flex;justify-content:center;margin-bottom:14px}
+.say button{border:2px solid var(--sky);background:transparent;color:var(--sky);border-radius:999px;padding:6px 16px;min-height:44px;font-weight:700}
+.word{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:8px 0 20px}
+.ch,.slot{width:clamp(34px,9vw,54px);height:clamp(52px,12vw,64px);display:grid;place-items:center;font-size:clamp(26px,7vw,38px);font-weight:700;border-radius:12px}
+.ch{color:var(--ink)}
+.slot{border:3px dashed var(--sky);background:light-dark(#eef6ff,#14243a);padding:0}
+.slot.f{border-style:solid;color:var(--sky)}
+.slot.next{box-shadow:0 0 0 4px light-dark(#bfdcff,#24496f)}
+.word.good .slot{border-color:var(--ok);color:var(--ok);background:light-dark(#e6f7ec,#123322)}
+.word.bad .slot{border-color:var(--coral);color:var(--coral)}
+.word.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tray{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.tile{width:58px;height:58px;border:0;border-radius:14px;background:var(--coral);color:#fff;font-size:30px;font-weight:700;box-shadow:0 4px 0 light-dark(#b8391f,#7a2a17)}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 light-dark(#b8391f,#7a2a17)}
+.tile:disabled{opacity:.2;box-shadow:none}
+.msg{text-align:center;min-height:64px;margin-top:18px;font-size:20px;font-weight:700}
+.msg .ans{display:block;font-size:30px;color:var(--ok);letter-spacing:2px}
+.go{display:block;margin:10px auto 0;border:0;border-radius:999px;background:var(--sky);color:#fff;font-weight:700;font-size:19px;padding:12px 30px;min-height:50px}
+.hint{text-align:center;color:var(--soft);font-size:14px;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.wc{border:0;border-radius:18px;background:light-dark(#fff6d6,#2c2614);padding:14px 8px;text-align:center;min-height:150px}
+.wc .e{font-size:44px;line-height:1.1}.wc .z{font-weight:700;font-size:18px;margin-top:4px}
+.wc .en{font-size:24px;font-weight:700;color:var(--sky);margin-top:2px}
+.wc .pl{font-size:15px;color:var(--soft);margin-top:2px}
+.wc .pl em{font-style:normal;font-weight:700;color:var(--coral)}
+.wc .t{font-size:13px;color:var(--soft);margin-top:2px;line-height:1.35}
+.hide .wc .en,.hide .wc .pl em{filter:blur(9px)}
+.wc.extra{outline:2px dashed var(--coral);outline-offset:-4px}
+.sec{grid-column:1/-1;margin:6px 0 -4px;font-weight:700;color:var(--soft);font-size:15px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.row button{border:2px solid var(--sky);background:transparent;color:var(--sky);border-radius:999px;padding:6px 16px;min-height:44px;font-weight:700}
+.score{text-align:center}
+.score .big{font-size:clamp(56px,14vw,84px);font-weight:700;color:var(--coral);line-height:1}
+.stars{font-size:34px;letter-spacing:4px;margin:10px 0;overflow-wrap:anywhere}
+.miss{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+.miss button{border:0;background:light-dark(#ffe6df,#3a1d16);border-radius:10px;padding:4px 12px;min-height:44px;font-weight:700}
+.note{font-size:14px;color:var(--soft);margin-top:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 id="title">英文單字小考練習</h1>
+  <p id="sub">載入單字中…</p>
+</header>
+<div class="range" role="radiogroup" aria-label="考試範圍"><b>考試範圍</b></div>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-m="quiz" aria-selected="true">✏️ 小考練習</button>
+  <button role="tab" data-m="cards" aria-selected="false">📖 單字卡</button>
+  <button role="tab" data-m="spell" aria-selected="false">🧩 拼字挑戰</button>
+</nav>
+<main id="app" class="card" aria-live="polite"></main>
+<p class="note" id="note"></p>
+<p class="note" id="nozh" hidden>這台裝置找不到中文語音，點中文時可能沒有聲音或唸不清楚。iPhone／iPad 可到「設定 › 輔助使用 › 朗讀內容 › 聲音」下載中文（台灣）語音；Android 可在「文字轉語音」設定安裝中文語音。</p>
+</div>
+
+<script>
+/* All lessons and words live in words.json. To add a lesson, add a new entry to "sets" there; this file does not change. */
+{
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let SETS={},ORDER=[],range=null;
+/* word entry in words.json -> internal shape */
+const toItem=(x,setId)=>({w:x.word,zh:x.zh,e:x.emoji||'',p:x.blanks||null,tip:x.tip,pl:x.plural,card:x.card,s:setId});
+function words(){
+  const R=SETS[range];
+  if(!R.combine)return R.items;
+  const seen=new Set(),out=[];
+  R.combine.forEach(id=>(SETS[id]?SETS[id].items:[]).forEach(x=>{if(!seen.has(x.w)){seen.add(x.w);out.push(x)}}));
+  return out;
+}
+const quizList=()=>words().filter(x=>x.p);
+const cardList=()=>words().filter(x=>x.card!==false);
+
+let voice=null,zhVoice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google|Female/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null;
+  zhVoice=v.find(x=>/^zh[-_](TW|Hant)/i.test(x.lang))||v.find(x=>/^(cmn|zh[-_](CN|Hans))/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang)&&!/HK|yue/i.test(x.lang))||null;
+  document.getElementById('nozh').hidden=!(v.length&&!zhVoice)}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(parts){try{speechSynthesis.cancel();parts.forEach(([t,l])=>{const u=new SpeechSynthesisUtterance(t);if(l==='zh'){u.lang='zh-TW';u.rate=.85;if(zhVoice)u.voice=zhVoice}else{u.lang='en-US';u.rate=.75;if(voice)u.voice=voice}speechSynthesis.speak(u)})}catch(e){}}
+const speak=t=>say([[t,'en']]),speakZh=t=>say([[t,'zh']]);
+let ac=null;
+function ding(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[300,220];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.12+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.3)})}catch(e){}}
+
+let mode='quiz',S=null,hide=false;
+
+function startRun(kind,list){S={kind,list:kind==='quiz'?list:shuffle(list),idx:0,score:0,wrong:[]};newQ()}
+function newQ(){
+  const it=S.list[S.idx];
+  const pat=(S.kind==='spell'||!it.p)?'_'.repeat(it.w.length):it.p;
+  const blanks=[];[...pat].forEach((c,i)=>{if(c==='_')blanks.push(i)});
+  const need=blanks.map(i=>it.w[i]);
+  let extra=[];
+  if(S.kind!=='spell'){const pool=shuffle([...'abcdefghijklmnopqrstuvwxyz'].filter(c=>!need.includes(c)));extra=pool.slice(0,need.length>=3?2:3)}
+  let tiles=shuffle(need.concat(extra));
+  if(S.kind==='spell'&&tiles.join('')===it.w)tiles=tiles.reverse();
+  Object.assign(S,{it,pat,blanks,need,tiles,fill:blanks.map(()=>-1),done:false,res:null});
+  draw();
+}
+function draw(){
+  if(mode==='cards')return drawCards();
+  if(!S||!S.list.length){app.innerHTML='<p class="hint">這個範圍還沒有單字。</p>';return}
+  if(S.idx>=S.list.length)return drawScore();
+  const {it,pat,fill,tiles,done,res}=S;
+  const used=new Set(fill.filter(x=>x>=0));
+  const next=fill.indexOf(-1);
+  let k=0;
+  const word=[...pat].map((c,i)=>{
+    if(c!=='_')return `<span class="ch">${esc(it.w[i])}</span>`;
+    const b=k++;const t=fill[b];
+    return `<button class="slot${t>=0?' f':''}${b===next&&!done?' next':''}" data-s="${b}" aria-label="第${b+1}格">${t>=0?esc(tiles[t]):''}</button>`;
+  }).join('');
+  const title=S.kind==='quiz'?'小考練習':S.kind==='retry'?'錯的再練一次':'拼字挑戰';
+  let msg='';
+  if(done){msg=res?`🌟 答對了！<span class="ans">${esc(it.w)}</span>`:`沒關係！正確答案是<span class="ans">${esc(it.w)}</span>`;
+    msg+=`<button class="go" id="nx">${S.idx+1<S.list.length?'下一題 ➜':'看成績 🏆'}</button>`}
+  app.innerHTML=`
+   <div class="top"><span>${title}</span><span>第 ${S.idx+1} / ${S.list.length} 題　⭐ ${S.score}</span></div>
+   <div class="bar"><i style="width:${S.idx/S.list.length*100}%"></i></div>
+   <div class="pic" aria-hidden="true">${esc(it.e)}</div>
+   <button class="zh zhb" data-zh="${esc(it.zh)}" aria-label="聽中文：${esc(it.zh)}">${esc(it.zh)} <span class="ico" aria-hidden="true">🔈</span></button>
+   ${it.tip?`<button class="tip zhb" data-zh="${esc(it.tip)}">${esc(it.tip)} <span class="ico" aria-hidden="true">🔈</span></button>`:''}
+   <div class="say"><button id="sp">🔊 聽發音</button></div>
+   <div class="word${done?(res?' good':' bad'):''}">${word}</div>
+   <div class="tray">${done?'':tiles.map((t,i)=>`<button class="tile" data-t="${i}" ${used.has(i)?'disabled':''}>${esc(t)}</button>`).join('')}</div>
+   <div class="msg">${msg}</div>
+   ${done?'':'<p class="hint">點下面的字母放進空格；放錯了點空格就能拿回來。</p>'}`;
+  const nx=document.getElementById('nx');if(nx)nx.focus();
+}
+function check(){
+  const ans=S.fill.map(t=>S.tiles[t]);
+  const ok=ans.every((c,i)=>c===S.need[i]);
+  S.done=true;S.res=ok;
+  if(ok)S.score++;else S.wrong.push(S.it);
+  ding(ok);setTimeout(()=>speak(S.it.w),350);
+  draw();
+}
+function drawScore(){
+  const n=S.list.length,sc=S.score,key=S.kind==='quiz'?SETS[S.range].bestKey:null,total=S.total;
+  let best='';
+  if(S.kind==='quiz'&&key){try{const b=+localStorage.getItem(key)||0;if(sc>b)localStorage.setItem(key,sc);best=`最高紀錄：${Math.max(sc,b)} / ${total}`}catch(e){}}
+  const pct=sc/n;
+  const cheer=pct===1?'全部答對！你是單字小天才！':pct>=.75?'好厲害！再練一下就滿分了！':'很棒的開始，錯的我們再練一次！';
+  app.innerHTML=`<div class="score">
+    <div class="top"><span>成績</span><span>${best}</span></div>
+    <div class="big">${sc} / ${n}</div>
+    <div class="stars" aria-hidden="true">${'⭐'.repeat(sc)}</div>
+    <button class="zh zhb" style="font-size:24px" data-zh="${esc(cheer)}">${esc(cheer)} <span class="ico" aria-hidden="true">🔈</span></button>
+    ${S.wrong.length?`<div class="miss">${S.wrong.map(x=>`<button data-zh="${esc(x.zh)}" data-en="${esc(x.w)}">${esc(x.zh)} ${esc(x.w)}</button>`).join('')}</div><button class="go" id="rt">錯的再練一次</button>`:''}
+    <button class="go" id="ag" style="background:var(--coral)">${S.kind==='spell'?'再挑戰一次':'從頭再考一次'}</button>
+  </div>`;
+}
+function cardHTML(x){
+  const i=cardList().indexOf(x);
+  return `<button class="wc${x.p?'':' extra'}" data-c="${i}"><div class="e" aria-hidden="true">${esc(x.e)}</div><div class="z"><span data-zh="${esc(x.zh)}">${esc(x.zh)} <span class="ico" aria-hidden="true">🔈</span></span></div><div class="en">${esc(x.w)}</div>${x.pl?`<div class="pl">很多個：<em>${esc(x.pl)}</em></div>`:''}${x.tip&&!x.pl?`<div class="t"><span data-zh="${esc(x.tip)}">${esc(x.tip)}</span></div>`:''}</button>`;
+}
+function drawCards(){
+  const L=cardList(),R=SETS[range];
+  let body;
+  if(R.combine){
+    body=R.combine.map(id=>{const part=L.filter(x=>x.s===id);return part.length?`<div class="sec">${esc(SETS[id].label)}</div>${part.map(cardHTML).join('')}`:''}).join('');
+  }else body=L.map(cardHTML).join('');
+  app.innerHTML=`<div class="row"><span style="color:var(--soft)">點中文聽中文、點其他地方聽英文 · 共 ${L.length} 張單字卡</span><button id="hd">${hide?'👀 顯示英文':'🙈 遮住英文考考自己'}</button></div>
+   <div class="grid${hide?' hide':''}">${body}</div>`;
+}
+function begin(kind){
+  if(kind==='quiz'){const q=quizList();startRun('quiz',q);S.range=range;S.total=q.length}
+  else startRun('spell',words());
+}
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+  if(m==='cards')draw();else begin(m);
+}
+function setRange(r){
+  range=r;
+  document.querySelectorAll('.range button').forEach(b=>b.setAttribute('aria-checked',b.dataset.r===r));
+  document.getElementById('sub').textContent=SETS[r].sub||'';
+  document.getElementById('note').textContent=SETS[r].note||'';
+  setMode(mode);
+}
+function init(data){
+  if(data.title){document.title=data.title;document.getElementById('title').textContent=data.title}
+  data.sets.forEach(s=>{SETS[s.id]={...s,items:(s.words||[]).map(x=>toItem(x,s.id))};ORDER.push(s.id)});
+  const rg=document.querySelector('.range');
+  ORDER.forEach(id=>{const b=document.createElement('button');b.setAttribute('role','radio');b.dataset.r=id;b.textContent=SETS[id].label;rg.appendChild(b)});
+  const start=data.default&&SETS[data.default]?data.default:ORDER[0];
+  rg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setRange(b.dataset.r)});
+  document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+  setRange(start);
+}
+app.addEventListener('click',e=>{
+  const z=e.target.closest('[data-zh]');
+  if(z)return z.dataset.en?say([[z.dataset.zh,'zh'],[z.dataset.en,'en']]):speakZh(z.dataset.zh);
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='sp')return speak(S.it.w);
+  if(t.id==='nx'){S.idx++;return S.idx<S.list.length?newQ():draw()}
+  if(t.id==='rt'){const r=S.range,tot=S.total;startRun('retry',S.wrong);S.range=r;S.total=tot;return}
+  if(t.id==='ag')return begin(S.kind==='spell'?'spell':'quiz');
+  if(t.id==='hd'){hide=!hide;return drawCards()}
+  if(t.dataset.c!=null){const x=cardList()[+t.dataset.c];return speak(x.pl?`${x.w}. ${x.pl}`:x.w)}
+  if(S&&!S.done&&t.dataset.s!=null){S.fill[+t.dataset.s]=-1;return draw()}
+  if(S&&!S.done&&t.dataset.t!=null){const k=S.fill.indexOf(-1);if(k<0)return;S.fill[k]=+t.dataset.t;if(S.fill.indexOf(-1)<0)check();else draw()}
+});
+fetch('words.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(err=>{
+  document.getElementById('sub').textContent='';
+  app.innerHTML=`<p class="hint">單字清單讀不到（${esc(err.message)}），請重新整理一次。</p>`;
+});
+}
+</script>
+</body>
+</html>
