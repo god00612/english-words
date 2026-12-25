@@ -127,7 +127,7 @@ let mode='quiz',S=null,hide=false;
 function startRun(kind,list){S={kind,list:kind==='quiz'?list:shuffle(list),idx:0,score:0,wrong:[]};newQ()}
 function newQ(){
   const it=S.list[S.idx];
-  const pat=(S.kind==='spell'||!it.p)?'_'.repeat(it.w.length):it.p;
+  const pat=(S.kind==='spell'||!it.p)?[...it.w].map(c=>/[a-z]/i.test(c)?'_':c).join(''):it.p;
   const blanks=[];[...pat].forEach((c,i)=>{if(c==='_')blanks.push(i)});
   const need=blanks.map(i=>it.w[i]);
   let extra=[];
