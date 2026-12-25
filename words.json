@@ -1,7 +1,67 @@
 {
   "title": "英文單字小考練習",
-  "default": "l1-c",
+  "default": "l1-d",
   "sets": [
+    {
+      "id": "l1-d",
+      "label": "12/28 單字",
+      "sub": "Reach Higher 1A 第 1 課 · 12/28（週一）單字小考 No.41–48",
+      "bestKey": "rh1a-l1-41-48-best",
+      "note": "給家長：這一組是 12/28（週一）要考的第 1 課第 41–48 個單字（Reach Higher p.40–60），共 8 個。按 🔊 會念英文，點中文（旁邊有 🔈）會念中文，iPhone 請先關掉靜音鍵。",
+      "words": [
+        {
+          "word": "preview",
+          "zh": "預習",
+          "emoji": "👀",
+          "blanks": "pr_v_ew",
+          "tip": "先看一看"
+        },
+        {
+          "word": "predict",
+          "zh": "預測",
+          "emoji": "🔮",
+          "blanks": "pr_d_ct",
+          "tip": "猜猜看接下來會怎樣"
+        },
+        {
+          "word": "hang",
+          "zh": "掛",
+          "emoji": "🖼️",
+          "blanks": "h_ng"
+        },
+        {
+          "word": "sweets",
+          "zh": "糖果",
+          "emoji": "🍬",
+          "blanks": "sw__ts"
+        },
+        {
+          "word": "gift",
+          "zh": "禮物",
+          "emoji": "🎁",
+          "blanks": "g_ft"
+        },
+        {
+          "word": "a slice",
+          "zh": "一片",
+          "emoji": "🍕",
+          "blanks": "a sl_c_",
+          "tip": "a slice of cake 一片蛋糕"
+        },
+        {
+          "word": "cake",
+          "zh": "蛋糕",
+          "emoji": "🎂",
+          "blanks": "c_k_"
+        },
+        {
+          "word": "postcard",
+          "zh": "明信片",
+          "emoji": "💌",
+          "blanks": "p_stc_rd"
+        }
+      ]
+    },
     {
       "id": "l1-c",
       "label": "12/21 單字",
@@ -242,10 +302,11 @@
     {
       "id": "l1-all",
       "label": "第 1 課全部複習",
-      "sub": "Reach Higher 1A 第 1 課 · 三次小考的單字一起複習",
+      "sub": "Reach Higher 1A 第 1 課 · 四次小考的單字一起複習",
       "bestKey": "rh1a-l1-all-best",
-      "note": "給家長：12/21、12/14、12/7 三次小考的單字放在一起練；photo 出現兩次，只算一次。單字卡上虛線框的 routine、paddle 是老師公告但考卷沒考的字。按 🔊 會念英文，點中文（旁邊有 🔈）會念中文，iPhone 請先關掉靜音鍵。",
+      "note": "給家長：12/28、12/21、12/14、12/7 四次小考的單字放在一起練；photo 出現兩次，只算一次。單字卡上虛線框的 routine、paddle 是老師公告但考卷沒考的字。按 🔊 會念英文，點中文（旁邊有 🔈）會念中文，iPhone 請先關掉靜音鍵。",
       "combine": [
+        "l1-d",
         "l1-c",
         "l1-b",
         "l1-a"
